@@ -30,6 +30,7 @@ Go to the _Actions_ tab in your repository, click on _New workflow_ and select t
 |                      <a name="input_category"></a>[category](#input_category)                      | string  |  false   |         |                                                    SARIF analysis category                                                    |
 |             <a name="input_image_artifact"></a>[image_artifact](#input_image_artifact)             | string  |   true   |         |                                                    Image artifact to scan                                                     |
 | <a name="input_include_docker_workdir"></a>[include_docker_workdir](#input_include_docker_workdir) | boolean |  false   | `false` | Include docker workdir for scanning. <br>By default set to false <br>to reduce duplicate vulnerabilities from <br>Dependabot  |
+|  <a name="input_override-grype-config"></a>[override-grype-config](#input_override-grype-config)   | boolean |  false   | `false` |                Override existing Grype Config. By <br>default set to false to <br>allow users to override it                  |
 
 <!-- AUTO-DOC-INPUT:END -->
 
