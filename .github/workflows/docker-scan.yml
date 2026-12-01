@@ -17,8 +17,8 @@ on:
         type: string
         required: false
         default: ""
-      override-grype-config: 
-        description: 'Override existing Grype Config. By default set to false to allow users to override it'
+      override_grype_config:
+        description: 'Replace an existing Grype config with the default config. By default set to false to keep the repository config'
         type: boolean
         required: false
         default: false
@@ -99,7 +99,7 @@ jobs:
       - name: "Create Grype Config"
         uses: $/.github/actions/create-grype-scan-config
         with:
-          override-config: ${{ inputs.override-grype-config }}
+          override-config: ${{ inputs.override_grype_config }}
 
       - name: "Anchore Syft Scan"
         id: syft-scan

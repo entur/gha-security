@@ -195,7 +195,7 @@ ignore:
 ```
 
 If your repository already has a Grype config (`.grype.yaml`, `.grype.yml` or `.grype/config.yaml`), it is used as is.  
-To replace it with the default config, set `override-grype-config` to `true`:
+To replace it with the default config, set `override_grype_config` to `true`:
 
 ```yaml
 jobs:
@@ -205,7 +205,7 @@ jobs:
     secrets: inherit
     with:
         image_artifact: ...
-        override-grype-config: true
+        override_grype_config: true
 ```
 
 ## Docker Scan config
