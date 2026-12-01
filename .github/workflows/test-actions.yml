@@ -269,3 +269,97 @@ jobs:
             script: |
               const assertModelPack = require("./.github/test-scripts/assert-model-pack.js");
               assertModelPack({ core });
+    test-create-grype-config-scan:
+      runs-on: ubuntu-24.04
+      name: "[create-grype-scan-config] ${{ matrix.test.title }}"
+      strategy:
+          matrix:
+              test:
+                - title: "Overrides existing .grype.yml when override is true"
+                  override-config: true
+                  existing-config: "ignore:\n  - vulnerability: CVE-2000-0001\n"
+                  file-path: ".grype.yml"
+                  unexpected-file-path: ".grype.yaml"
+                  expected: "overridden"
+                - title: "Overrides existing .grype.yaml when override is true"
+                  override-config: true
+                  existing-config: "ignore:\n  - vulnerability: CVE-2000-0001\n"
+                  file-path: ".grype.yaml"
+                  unexpected-file-path: ".grype.yml"
+                  expected: "overridden"
+                - title: "Keeps existing .grype.yml when override is false"
+                  override-config: false
+                  existing-config: "ignore:\n  - vulnerability: CVE-2000-0001\n"
+                  file-path: ".grype.yml"
+                  unexpected-file-path: ".grype.yaml"
+                  expected: "unchanged"
+                - title: "Keeps existing .grype.yaml when override is false"
+                  override-config: false
+                  existing-config: "ignore:\n  - vulnerability: CVE-2000-0001\n"
+                  file-path: ".grype.yaml"
+                  unexpected-file-path: ".grype.yml"
+                  expected: "unchanged"
+                - title: "Creates .grype.yaml when no config exists (override false)"
+                  override-config: false
+                  existing-config: ""
+                  file-path: ".grype.yaml"
+                  unexpected-file-path: ".grype.yml"
+                  expected: "created"
+                - title: "Creates .grype.yaml when no config exists (override true)"
+                  override-config: true
+                  existing-config: ""
+                  file-path: ".grype.yaml"
+                  unexpected-file-path: ".grype.yml"
+                  expected: "created"
+                - title: "Keeps existing .grype/config.yaml when override is false"
+                  override-config: false
+                  setup: "mkdir .grype"
+                  existing-config: "ignore:\n  - vulnerability: CVE-2000-0001\n"
+                  file-path: ".grype/config.yaml"
+                  unexpected-file-path: ".grype.yaml"
+                  expected: "unchanged"
+                - title: "Writes .grype/config.yaml when .grype.yaml is a folder"
+                  override-config: false
+                  setup: "mkdir .grype.yaml"
+                  existing-config: ""
+                  file-path: ".grype/config.yaml"
+                  expected: "created"
+                - title: "Only warns when no config can be written"
+                  override-config: false
+                  setup: "mkdir .grype.yaml && touch .grype"
+                  existing-config: ""
+                  file-path: ""
+                  expected: "none"
+      steps:
+        - name: "Checkout repository"
+          uses: actions/checkout@v7.0.1
+          with:
+            persist-credentials: false
+        - name: "Ensure no grype config exists before test"
+          run: rm -rf .grype.yaml .grype.yml .grype
+        - name: "Test setup"
+          if: ${{ matrix.test.setup }}
+          env:
+            SETUP: ${{ matrix.test.setup }}
+          run: bash -c "$SETUP"
+        - name: "Create existing config"
+          if: ${{ matrix.test.existing-config != '' }}
+          env:
+            FILE_PATH: ${{ matrix.test.file-path }}
+            CONFIG: ${{ matrix.test.existing-config }}
+          run: printf '%s' "$CONFIG" > "$FILE_PATH"
+        - name: "Create Grype Config"
+          uses: $/.github/actions/create-grype-scan-config
+          with:
+            override-config: ${{ matrix.test.override-config }}
+        - name: "Assert grype config"
+          uses: actions/github-script@v9.0.0
+          env:
+            GRYPE_FILE_PATH: ${{ matrix.test.file-path }}
+            UNEXPECTED_FILE_PATH: ${{ matrix.test.unexpected-file-path }}
+            EXISTING_CONFIG: ${{ matrix.test.existing-config }}
+            EXPECTED: ${{ matrix.test.expected }}
+          with:
+            script: |
+              const assertGrypeConfig = require("./.github/test-scripts/assert-grype-scan-config.js");
+              assertGrypeConfig({ core });
