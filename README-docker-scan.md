@@ -44,6 +44,7 @@ Go to the _Actions_ tab in your repository, click on _New workflow_ and select t
 |                      <a name="input_category"></a>[category](#input_category)                      | string  |  false   |         |                                                    SARIF analysis category                                                    |
 |             <a name="input_image_artifact"></a>[image_artifact](#input_image_artifact)             | string  |   true   |         |                                                    Image artifact to scan                                                     |
 | <a name="input_include_docker_workdir"></a>[include_docker_workdir](#input_include_docker_workdir) | boolean |  false   | `false` | Include docker workdir for scanning. <br>By default set to false <br>to reduce duplicate vulnerabilities from <br>Dependabot  |
+|  <a name="input_override_grype_config"></a>[override_grype_config](#input_override_grype_config)   | boolean |  false   | `false` | Replace an existing Grype config <br>with the default config. By <br>default set to false to <br>keep the repository config   |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -188,6 +189,33 @@ jobs:
     with:
         image_artifact: ...
         include_docker_workdir: true
+```
+
+## Vulnerabilities without a fix
+By default, Docker Scan ignores vulnerabilities that have no fix available.
+These are mostly in base image system packages, where no patched version exists,
+so there is nothing to act on. They are reported again as soon as a fix is released.
+
+This is done by creating a [Grype config](https://github.com/anchore/grype#configuration) `.grype.yaml` before the scan:
+
+```yaml
+ignore:
+  - fix-state: not-fixed
+  - fix-state: wont-fix
+```
+
+If your repository already has a Grype config (`.grype.yaml`, `.grype.yml` or `.grype/config.yaml`), it is used as is.  
+To replace it with the default config, set `override_grype_config` to `true`:
+
+```yaml
+jobs:
+  docker-scan:
+    needs: ...
+    uses: entur/gha-security/.github/workflows/docker-scan.yml@v2
+    secrets: inherit
+    with:
+        image_artifact: ...
+        override_grype_config: true
 ```
 
 ## Docker Scan config

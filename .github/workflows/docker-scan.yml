@@ -17,6 +17,11 @@ on:
         type: string
         required: false
         default: ""
+      override_grype_config:
+        description: 'Replace an existing Grype config with the default config. By default set to false to keep the repository config'
+        type: boolean
+        required: false
+        default: false
     secrets:
       external_repository_token:
         description: 'Token to access the external repository mentioned in the dockerscan.yml file. Must have read access to the repository.'
@@ -90,6 +95,12 @@ jobs:
           else
             echo "::warning ::Setting WORKDIR to /app (or similar) and running the application from there is highly recommended."
           fi
+
+      - name: "Create Grype Config"
+        uses: $/.github/actions/create-grype-scan-config
+        with:
+          override-config: ${{ inputs.override_grype_config }}
+
       - name: "Anchore Syft Scan"
         id: syft-scan
         uses: anchore/sbom-action@v0.24.3
@@ -115,9 +126,9 @@ jobs:
         id: sbom-sarif-fix
         uses: $/.github/actions/sarif-output-fix
         with:
-              sarif_file: ${{ steps.anchore-scan.outputs.sarif }}
-              sbom_file: ${{ inputs.image_artifact }}.spdx.json
-              category: ${{ inputs.category }}
+          sarif_file: ${{ steps.anchore-scan.outputs.sarif }}
+          sbom_file: ${{ inputs.image_artifact }}.spdx.json
+          category: ${{ inputs.category }}
 
       - name: "Upload vulnerability report"
         id: upload-vulnerability-report
