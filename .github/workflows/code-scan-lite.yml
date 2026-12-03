@@ -79,7 +79,7 @@ jobs:
 
       # C# and C/C++ are scanned without building the project
       - name: "Initialize CodeQL"
-        uses: github/codeql-action/init@v4.39.3
+        uses: github/codeql-action/init@v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ contains(fromJSON('["csharp", "cpp"]'), matrix.language) && 'none' || '' }}
@@ -92,7 +92,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: "Perform CodeQL Analysis"
-        uses: github/codeql-action/analyze@v4.39.3
+        uses: github/codeql-action/analyze@v4.39.5
         with:
           category: "/language:${{ matrix.language }}"
           token: ${{ secrets.GITHUB_TOKEN }}

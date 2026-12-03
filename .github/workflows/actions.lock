@@ -11,40 +11,40 @@ workflows:
     '.github/workflows/cd.yml': []
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
-        - 'biomejs/setup-biome@v2.7.1'
+        - 'biomejs/setup-biome@v2.8.0'
     '.github/workflows/code-scan-lite-jvm-support.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
         - 'actions/setup-java@v6.3.0'
-        - 'github/codeql-action@v4.39.3'
+        - 'github/codeql-action@v4.39.5'
         - 'gradle/actions@v6.4.1'
     '.github/workflows/code-scan-lite.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'github/codeql-action@v4.39.3'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/code-scan.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
         - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'github/codeql-action@v4.39.3'
+        - 'github/codeql-action@v4.39.5'
         - 'gradle/actions@v6.4.1'
     '.github/workflows/docker-scan.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/github-script@v9.0.0'
-        - 'anchore/sbom-action@v0.24.3'
-        - 'anchore/scan-action@v7.4.2'
-        - 'github/codeql-action@v4.39.3'
+        - 'anchore/sbom-action@v0.24.4'
+        - 'anchore/scan-action@v7.4.3'
+        - 'github/codeql-action@v4.39.5'
     '.github/workflows/test-actions.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/github-script@v9.0.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'anchore/sbom-action@v0.24.3'
-        - 'anchore/scan-action@v7.4.2'
+        - 'anchore/sbom-action@v0.24.4'
+        - 'anchore/scan-action@v7.4.3'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -81,24 +81,24 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'anchore/sbom-action@v0.24.3':
-        ref: 'v0.24.3'
-        commit: 'sha1-66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c'
+    'anchore/sbom-action@v0.24.4':
+        ref: 'v0.24.4'
+        commit: 'sha1-dfcb83b97731532d72be422cbc51ee64adb6fd56'
         owner_id: 16208487
         repo_id: 399925381
-    'anchore/scan-action@v7.4.2':
-        ref: 'v7.4.2'
-        commit: 'sha1-27805bf3b4e84b4a5c980df22ed233c00390a439'
+    'anchore/scan-action@v7.4.3':
+        ref: 'v7.4.3'
+        commit: 'sha1-11983a512817154c80a9db660c1a184be7513ed6'
         owner_id: 16208487
         repo_id: 212692077
-    'biomejs/setup-biome@v2.7.1':
-        ref: 'v2.7.1'
-        commit: 'sha1-4c91541eaada48f67d7dbd7833600ce162b68f51'
+    'biomejs/setup-biome@v2.8.0':
+        ref: 'v2.8.0'
+        commit: 'sha1-77af1e9ce0cc32955e83b0c3e30c28ae3b81cab7'
         owner_id: 140182603
         repo_id: 693772387
-    'github/codeql-action@v4.39.3':
-        ref: 'v4.39.3'
-        commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
+    'github/codeql-action@v4.39.5':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
         owner_id: 9919
         repo_id: 259445878
     'gradle/actions@v6.4.1':

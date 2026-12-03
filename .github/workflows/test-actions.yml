@@ -24,7 +24,7 @@ jobs:
               docker save -o test.tar node:26.3.0-alpine3.24
           - name: "Anchore Syft Scan"
             id: syft-scan
-            uses: anchore/sbom-action@v0.24.3
+            uses: anchore/sbom-action@v0.24.4
             with:
               format: spdx-json
               image: test.tar
@@ -33,7 +33,7 @@ jobs:
         
           - name: "Anchore Grype Scan"
             id: anchore-scan
-            uses: anchore/scan-action@v7.4.2
+            uses: anchore/scan-action@v7.4.3
             with: 
               sbom: test.spdx.json
               by-cve: true
