@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.19.0](https://github.com/entur/gha-security/compare/v2.18.0...v2.19.0) (2026-12-03)
+
+
+### Features
+
+* add default grype scan config to reduce noise ([#298](https://github.com/entur/gha-security/issues/298)) ([a60277c](https://github.com/entur/gha-security/commit/a60277c98f012ce6f0304de0a1e832d4fe8793bf))
+
 ## [2.18.0](https://github.com/entur/gha-security/compare/v2.17.1...v2.18.0) (2026-11-23)
 
 
