@@ -135,7 +135,7 @@ jobs:
         run: mv ~/.m2/toolchains.xml.bak ~/.m2/toolchains.xml
 
       - name: "Initialize CodeQL"
-        uses: github/codeql-action/init@v4.39.3
+        uses: github/codeql-action/init@v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ env.IS_JVM == 'true' && 'autobuild' || contains(fromJSON('["csharp", "cpp"]'), matrix.language) && 'none' || '' }}
@@ -150,7 +150,7 @@ jobs:
       - name: "Perform CodeQL Analysis for Java/Kotlin"
         id: codeql-analysis-jvm
         if: env.IS_JVM == 'true'
-        uses: github/codeql-action/analyze@v4.39.3
+        uses: github/codeql-action/analyze@v4.39.5
         with:
           category: "/language:${{ matrix.language }}"
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -163,7 +163,7 @@ jobs:
 
       - name: "Perform CodeQL Analysis"
         if: env.IS_JVM != 'true'
-        uses: github/codeql-action/analyze@v4.39.3
+        uses: github/codeql-action/analyze@v4.39.5
         with:
           category: "/language:${{ matrix.language }}"
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -62,7 +62,7 @@ jobs:
               with:
                 persist-credentials: false
             - name: Setup Biome
-              uses: biomejs/setup-biome@v2.7.1
+              uses: biomejs/setup-biome@v2.8.0
               with:
                 working-dir: ./scanner-action
             - name: Run Biome
