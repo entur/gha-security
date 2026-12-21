@@ -18,14 +18,14 @@
 		"@octokit/core": "7.0.8",
 		"@octokit/plugin-throttling": "11.0.5",
 		"ajv": "8.20.0",
-		"octokit": "5.0.5",
+		"octokit": "5.0.7",
 		"yaml": "2.9.1"
 	},
 	"type": "module",
 	"packageManager": "yarn@4.16.0",
 	"devDependencies": {
-		"@biomejs/biome": "2.6.9",
-		"@types/node": "26.6.11",
+		"@biomejs/biome": "2.6.11",
+		"@types/node": "26.6.12",
 		"esbuild": "0.28.2",
 		"typescript": "6.0.3"
 	},
